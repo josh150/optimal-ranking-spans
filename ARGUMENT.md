@@ -4,7 +4,7 @@ Adapted from the subsequent Wander research note. Use the [machine conventions](
 
 ## Orders below k
 
-At S and fixed d the two parity means agree termwise. Flip any guard outside the term to pair the two classes, leaving all counter arguments fixed. In fact this condition at S alone suffices. Start at F with uniform even guards and d=0. After one edge average over odd guards at S. For d<2^n−1 each return takes k+2+t(d) edges where t counts trailing ones. The flip gives uniform even guards at d+1. Replace their mean with the odd mean and continue telescoping inequalities. This joins scores, never executions. At the final counter add k+n−1. The successful carries sum to 2^n−1−n by telescoping popcount changes 1−t. Thus the initial and terminal means differ by at least
+At S and fixed d the two parity means agree termwise. Flip any guard outside the term to pair the two classes, leaving all counter arguments fixed. The following informal argument needs equality of means only at S. Lean proves the separate version at I₀. Start at F with uniform even guards and d=0. After one edge average over odd guards at S. For d<2^n−1 each return takes k+2+t(d) edges where t counts trailing ones. The flip gives uniform even guards at d+1. Replace their mean with the odd mean and continue telescoping inequalities. This joins scores, never executions. At the final counter add k+n−1. The successful carries sum to 2^n−1−n by telescoping popcount changes 1−t. Thus the initial and terminal means differ by at least
 
     1 + (k+2)(2^n−1) + 2^n−1−n + k+n−1 = B = (k+3)2^n−3.
 
@@ -62,4 +62,4 @@ Thus α≤P≤n−1 by geometric summation. Even the top coefficient is 1−2^(n
 
 Only the guard-only part branches. In particular no product of P and parity is needed. Scan edges lose one. At F with even guards the successor has score 2k+1+P and with odd guards k−1+P−α. Both drops are one. On carry the lost coefficient plus cᵢ₊₁−cᵢ equals one. On write the coefficient plus cᵢ equals α, also giving unit loss. Since cᵢ≤1+α, scores are nonnegative and a failed last scan attains zero at minimum P. The even I maximum is k+n+D, extended by at most C. The odd I maximum is k+n, extended by at most k. Failed scans and F are smaller. Thus the range is T+α.
 
-A further consequence is that the threshold rank loses **exactly** one on every enabled edge. The fractional gap comes from terminal offsets. For n≥3 integer-valued order-k scores cannot have range T, even though the real certificate proves T steps after flooring. Rounding scores pointwise need not preserve degree.
+An observation about the displayed witness, outside the formal claims, is that the threshold rank loses **exactly** one on every enabled edge. The fractional gap comes from terminal offsets. For n≥3 integer-valued order-k scores cannot have range T, even though the real certificate proves T steps after flooring. Rounding scores pointwise need not preserve degree.

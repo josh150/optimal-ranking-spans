@@ -1,34 +1,53 @@
-Local macOS diagnostic only. Comparator sandbox disabled for this trusted checkout.
-WARNING: Sandbox disabled, this run is not trustworthy.
+Linux aarch64
+Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+bubblewrap 0.12.0
+085b4e9a8e6a010ca467e63086e85f584622fe05632b3174c7262e780da4d617  Challenge.lean
+7f906b9a940f56d85ac057b30c1790bceabd613d2232127a8046aa38a7cdff9c  Solution.lean
+53a46aaaa8a8e035c85e22be78e0dec872faf667bfc1b5ae3e526c3cc2452ffd  comparator.json
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+ff6d28ca07ba46e6e2593d16886b12460b2e9bc0a4c18de6d6594034577522fb  lake-manifest.json
+f065b861699d96a9bf71883322e72a1a5addfc4706b982bcc169655fde70e3fa  lakefile.toml
++ set -euo pipefail
+++ dirname scripts/compare.sh
++ cd scripts/..
++ [[ '' == --local-macos ]]
++ [[ 0 != 0 ]]
++ command -v bwrap
++ exec lake comparator --config comparator.json --paranoid
 Resolving dependencies
 Building Challenge
-⚠ [3/5] Built Challenge (380ms)
-warning: Challenge.lean:107:8: declaration uses `sorry`
-warning: Challenge.lean:111:8: declaration uses `sorry`
+⚠ [3/5] Built Challenge (214ms)
 warning: Challenge.lean:114:8: declaration uses `sorry`
-warning: Challenge.lean:117:8: declaration uses `sorry`
-warning: Challenge.lean:163:8: declaration uses `sorry`
-warning: Challenge.lean:166:8: declaration uses `sorry`
+warning: Challenge.lean:119:8: declaration uses `sorry`
+warning: Challenge.lean:123:8: declaration uses `sorry`
+warning: Challenge.lean:127:8: declaration uses `sorry`
+warning: Challenge.lean:172:8: declaration uses `sorry`
+warning: Challenge.lean:176:8: declaration uses `sorry`
+warning: Challenge.lean:180:8: declaration uses `sorry`
+warning: Challenge.lean:183:8: declaration uses `sorry`
+warning: Challenge.lean:186:8: declaration uses `sorry`
+warning: Challenge.lean:189:8: declaration uses `sorry`
 Build completed successfully (5 jobs).
-Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Parity.lowOptimum, Parity.thresholdOptimum, Parity.highOptimum, Parity.oneOptimum, Parity.longest, Parity.longestOne, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Parity.lowOptimum, Parity.thresholdOptimum, Parity.highOptimum, Parity.oneOptimum, Parity.longest, Parity.longestOne, Parity.pair45, Parity.tripleHalf, Parity.quadruple13, Parity.actual13, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
 Building Solution
 ✔ [3/5] Built Solution (1.4s)
 Build completed successfully (5 jobs).
-Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Parity.lowOptimum, Parity.thresholdOptimum, Parity.highOptimum, Parity.oneOptimum, Parity.longest, Parity.longestOne, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Parity.lowOptimum, Parity.thresholdOptimum, Parity.highOptimum, Parity.oneOptimum, Parity.longest, Parity.longestOne, Parity.pair45, Parity.tripleHalf, Parity.quadruple13, Parity.actual13, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
 Running Lean paranoid kernel on solution
 Lean paranoid kernel accepts the solution
 Running lean4lean kernel on solution
-checked 4205 declarations
+checked 4798 declarations
 lean4lean kernel accepts the solution
 Running nanoda kernel on solution
 nanoda kernel accepts the solution
 Running con-leche kernel on solution
-con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.1s
-con-leche: stats: check pool: 0.133s wall, 16 workers, 4209 records, busy 1.966s (91.9%); tail 0.013s after the last start, 16 busy then, 0.047s worker-time in it (22.8%)
-con-leche: accepted 4208 declarations (--verified)
+con-leche: accepted 4801 declarations (--verified)
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.4s
+con-leche: stats: check pool: 0.479s wall, 3 workers, 4802 records, busy 1.426s (99.1%); tail 0.010s after the last start, 3 busy then, 0.020s worker-time in it (64.2%)
+con-leche: stats: peak RSS 0.08 GiB
 con-leche kernel accepts the solution
 Running con-ron kernel on solution
-con-ron: accepted 4208 declarations (--verified)
+con-ron: accepted 4801 declarations (--verified)
 con-ron kernel accepts the solution
 Running Lean default kernel on solution
 Lean default kernel accepts the solution

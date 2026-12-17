@@ -5,13 +5,16 @@ project:
   responsible_maintainers: ["Josh Miller"]
   license: MIT
   description: >-
-    For a Boolean scanner with k guard bits and n counter bits we determine
-    the longest run T over all legal starts and the least span of scores
-    dropping by at least one per move at every positive interaction order.
-    Below k the optimum is (k+3) times 2^n minus 3. At k it is T plus
-    1 minus 2^(2-n) for n at least two, and T for one counter bit.
-    Higher orders attain T. The order restriction at increment entry alone
-    suffices for the lower bounds.
+    A scanner tests k guard bits and on odd parity attempts to increment
+    an n-bit counter before toggling a guard. For the full and shorter
+    scanners put C equal to k and k−1 respectively. The longest run over
+    all legal starts is T = C + 2k + n + 2 for n ≥ 2 and 2k + 2 for n = 1.
+    At each control sum tables on at most j original bits, requiring a
+    unit drop on every move. Every positive order admits a score. Its
+    minimum span is (k+3)·2^n − 3 below k, T + 1 − 2^(2−n) at k for
+    n ≥ 2, and T otherwise. The lower bounds require the order restriction
+    only at increment entry. For k = n = 3 and C = 2 the optima at orders
+    two through four are 45, 27/2 and 13. Priority remains open.
 classification:
   arxiv: ["cs.LO", "cs.AI"]
   msc2020: ["68Q60"]
@@ -33,19 +36,55 @@ sources:
     type: paper
     relationship: background
     location: "https://ai.dmi.unibas.ch/papers/seipp-et-al-ijcai2016.pdf"
-    note: "Theorem 9 constructs a VisitAll heuristic using exponentially growing weights."
+    note: "Theorems 1 and 2 cover step and weight bounds. Theorem 9 gives VisitAll correlation complexity two. Its proof uses exponential weights."
   - title: "Higher-Dimensional Potential Heuristics: Lower Bound Criterion and Connection to Correlation Complexity"
     authors: ["Simon Dold", "Malte Helmert"]
     type: paper
     relationship: background
     location: "https://ai.dmi.unibas.ch/papers/dold-helmert-icaps2024.pdf"
-    note: "ICAPS 2024 criteria for lower bounds on feature dimension."
+    note: "State criteria in Theorems 3 and 4, folded macro criterion in Theorem 5 and application to Gray counters."
   - title: "Potential Heuristics as Real-Valued Multilinear Polynomials"
     authors: ["Augusto B. Corrêa", "Simon Dold", "Malte Helmert"]
     type: paper
     relationship: background
     location: "https://ai.dmi.unibas.ch/papers/correa-et-al-icaps2026.pdf"
     note: "Multilinear representation of Boolean potentials."
+  - title: "Compact Representatives of Potential Heuristics"
+    authors: ["Simon Dold", "Malte Helmert"]
+    type: paper
+    relationship: background
+    location: "https://ai.dmi.unibas.ch/papers/dold-helmert-icaps2026wshsdip.pdf"
+    note: "HSDIP 2026, Theorem 10 bounds integer weights of an equipotent reduction."
+  - title: "From Non-Negative to General Operator Cost Partitioning"
+    authors: ["Florian Pommerening", "Malte Helmert", "Gabriele Röger", "Jendrik Seipp"]
+    type: paper
+    relationship: background
+    location: "https://ai.dmi.unibas.ch/papers/pommerening-et-al-aaai2015.pdf"
+    note: "Proposition 3 connects potential optimization and the state equation."
+  - title: "Abstraction Heuristics, Cost Partitioning and Network Flows"
+    authors: ["Florian Pommerening", "Malte Helmert", "Blai Bonet"]
+    type: paper
+    relationship: background
+    location: "https://ai.dmi.unibas.ch/papers/pommerening-et-al-icaps2017.pdf"
+    note: "Synchronized abstraction flows."
+  - title: "Ranking Function Synthesis for Bit-Vector Relations"
+    authors: ["Byron Cook", "Daniel Kroening", "Philipp Rümmer", "Christoph M. Wintersteiger"]
+    type: paper
+    relationship: background
+    location: "https://www.microsoft.com/en-us/research/publication/ranking-function-synthesis-bit-vector-relations/"
+    note: "Ranking templates for termination."
+  - title: "Efficient Solution Algorithms for Factored MDPs"
+    authors: ["Carlos Guestrin", "Daphne Koller", "Ronald Parr", "Shobha Venkataraman"]
+    type: paper
+    relationship: background
+    location: "https://ai.stanford.edu/~koller/Papers/Guestrin%2Bal:JAIR03.pdf"
+    note: "Local basis functions and approximate linear programming."
+  - title: "Linear Level Lasserre Lower Bounds for Certain k-CSPs"
+    authors: ["Grant Schoenebeck"]
+    type: paper
+    relationship: background
+    location: "https://schoeneb.people.si.umich.edu/papers/Lasserre.pdf"
+    note: "Contrast with lifted constraint relaxations."
 related_formalizations:
   - id: "https://github.com/josh150/four-move-rankings/commit/1caf449431a4a75bd5a3b78aeed63fd30b1ffe8c"
     relationship: other
@@ -58,15 +97,28 @@ status:
 automation:
   methods:
     - method: autonomous
+      models: ["Anthropic Claude Opus 5.5"]
       framework: "Wander W11 Agent 05"
-      tool_setup: "Designed scanners, ran experiments and identified the projected flow obstruction."
+      tool_setup: "Designed scanners, observed three-guard pairwise growth and described the projected flow obstruction in this family."
+    - method: agent
+      models: ["OpenAI GPT-6.3 Astra (Codex)"]
+      framework: "Unrefereed hierarchy sketch"
+      tool_setup: "Derived the general subthreshold optimum and a coarse linear upper bound."
+    - method: agent
+      models: ["OpenAI GPT-6.3 Astra (Codex)"]
+      framework: "Josh Miller directed follow-up research"
+      tool_setup: "Derived exact threshold and higher-order spans and longest runs. Formalized the results in eight Lean modules."
     - method: agent
       models: ["OpenAI Codex"]
-      framework: "Josh Miller directed follow-up research and local preparation"
-      tool_setup: "Successive sessions derived bounds, wrote and replayed Lean proofs, compared planning work and packaged the two modules. Exact historical model revisions unconfirmed."
+      framework: "Local release preparation"
+      tool_setup: "Ported the proof, prepared the interface and revised documentation and targets after review."
 review:
-  status: self-assessed
-  notes: "Local Codex audit and replay. No independent human review recorded. Six intentional Challenge holes excluded."
+  status: agent-reviewed
+  reviewers: ["Anthropic Claude Fable 5.2"]
+  notes: >-
+    Independent AI review covered the six-target parent dd90bd8, guest correspondence
+    and prior work. Codex replayed the revised ten-target interface on Linux.
+    No independent human review recorded. Ten Challenge holes excluded from proof counts.
 fidelity:
   divergences: >-
     Manual correspondence with guest code. Lean reindexes scans, extends the
@@ -96,5 +148,21 @@ alignment:
       status: proved
     - source: "README.md, Exact bounds, Longest run for n = 1"
       lean: Parity.longestOne
+      module: Solution
+      status: proved
+    - source: "README.md, three-guard example"
+      lean: Parity.pair45
+      module: Solution
+      status: proved
+    - source: "README.md, three-guard example"
+      lean: Parity.tripleHalf
+      module: Solution
+      status: proved
+    - source: "README.md, three-guard example"
+      lean: Parity.quadruple13
+      module: Solution
+      status: proved
+    - source: "README.md, three-guard example"
+      lean: Parity.actual13
       module: Solution
       status: proved

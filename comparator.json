@@ -7,7 +7,11 @@
     "Parity.highOptimum",
     "Parity.oneOptimum",
     "Parity.longest",
-    "Parity.longestOne"
+    "Parity.longestOne",
+    "Parity.pair45",
+    "Parity.tripleHalf",
+    "Parity.quadruple13",
+    "Parity.actual13"
   ],
   "permitted_axioms": [
     "propext",

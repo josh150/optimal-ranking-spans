@@ -8,8 +8,7 @@ import tempfile
 
 cfg = json.loads(Path("comparator.json").read_text())
 targets = cfg["theorem_names"]
-names = targets + ["Parity." + x for x in ("pair45", "tripleHalf", "quadruple13", "actual13",
-    "below", "threshold", "paths", "actualLower", "oneLower", "longestOfOptimal")]
+names = targets + ["Parity." + x for x in ("below", "threshold", "paths", "actualLower", "oneLower", "longestOfOptimal")]
 challenge, solution = [Path(cfg[key + "_module"] + ".lean").read_text()
                        for key in ("challenge", "solution")]
 if challenge.count("by sorry") != len(targets):

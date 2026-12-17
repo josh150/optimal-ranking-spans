@@ -1,6 +1,6 @@
 # Optimal ranking spans for a parity scanner
 
-**Josh Miller · Wander W11 Agent 05 · Lean 4.37.0**
+**Josh Miller · Lean 4.37.0**
 
 A machine runs for at most **13 moves**. To prove it stops, give each state a score that falls by at least one per move. The span from the smallest score to the largest then bounds every run. How tight can that bound be?
 
@@ -14,9 +14,11 @@ For three guard bits, three counter bits and the shorter scanner, the answer dep
 
 A 13-move run starts with even guards, two scan positions left and an accumulator chosen to pass. The counter starts at 3. Count two reads, three moves to increment to 4, one toggle, three reads, one move to increment to 5, one toggle and two reads before failure. The failed final test costs zero. See the rational examples and `actual13` at the end of [Solution](Solution.lean).
 
+Every positive order already proves termination. With unrestricted scores, assigning each state its longest remaining run attains the true bound. The [planning literature](PRIOR-WORK.md) supplies the underlying ideas of feature dimension, parity cancellation and projected flows. Our question is how small the span can be at **each** order, including the fraction lost when an integer time bound is reported.
+
 ## Exact bounds
 
-Use k ≥ 2 guards, n ≥ 1 counter bits and order j ≥ 1. Set C = k for the full scanner or k−1 for the shorter scanner. Let T be the maximum length of a legal execution prefix. Each row names one [Challenge](Challenge.lean) theorem in namespace `Parity`.
+Use k ≥ 2 guards, n ≥ 1 counter bits and order j ≥ 1. Set C = k for the full scanner or k−1 for the shorter scanner. Let T be the maximum length of a legal execution prefix. The six general results appear below. Each row names one [Challenge](Challenge.lean) theorem in namespace `Parity`.
 
 | Case | Exact quantity | Theorem |
 |---|---|---|
@@ -27,7 +29,7 @@ Use k ≥ 2 guards, n ≥ 1 counter bits and order j ≥ 1. Set C = k for the fu
 | Above k for n ≥ 2 | T | `highOptimum` |
 | At or above k for n = 1 | T | `oneOptimum` |
 
-The last four rows give minimum spans. With k = 3 and C = 2, the first row gives 13 at n = 3. The low budget is 6·8−3 and the threshold adds 1−½ to 13. At n = 2 the excess is zero. For n ≥ 3 it lies strictly between zero and one, so flooring the exact rational or real bound already gives T. For one counter bit the same shorter scanner runs for **8** moves. Substituting n = 1 into the first row would give 11.
+The four concrete checks in the same Challenge are `pair45`, `tripleHalf`, `quadruple13` and `actual13`. The last four rows of the table give minimum spans. With k = 3 and C = 2, the first row gives 13 at n = 3. The low budget is 6·8−3 and the threshold adds 1−½ to 13. At n = 2 the excess is zero. For n ≥ 3 it lies strictly between zero and one, so flooring the exact rational or real bound already gives T. For one counter bit the same shorter scanner runs for **8** moves. Substituting n = 1 into the first row would give 11.
 
 ## What counts as a move?
 
@@ -55,7 +57,11 @@ Scores use Lean Grind's `CommRing`, `LE`, `LT`, `IsLinearOrder`, `LawfulOrderLT`
 
 ## Origin and limits
 
-Josh Miller directed the Wander research and follow-up. W11 Agent 05 designed the scanners, experimented with rankings and proposed the projected flow obstruction (wake 10 report, wake 0011 archive). A later unrefereed hierarchy sketch derived the exact low span and a coarse linear upper bound. Subsequent Codex research derived the fractional threshold, higher-order witness and all-start lengths and formalized the results in eight modules. This release combines those modules, separates the review statements and rechecks the proofs. [Input hashes](verification/inputs.sha256) are relative to the original parity research directory. [Planning comparisons](PRIOR-WORK.md) explain why priority remains open.
+Josh Miller directed Wander and the follow-up. W11 Agent 05 (Claude Opus 5.5) designed the scanners, ran experiments, reported the three-guard pairwise recurrence aₙ = 2aₙ₋₁ + 3 and explained the obstruction using projected flows. The wake 10 report and code are identified by [wake 0011 file hashes](verification/guest-hashes.txt).
+
+A subsequent unrefereed Codex sketch (GPT-6.3 Astra) proved the low-order formula in general and gave a linear upper bound at order k. A separate Codex research session with the same model derived the fractional threshold, higher-order witness and all-start lengths and formalized them in eight modules. Codex prepared the release. Claude Fable 5.2 independently reviewed commit `dd90bd8`, including archive correspondence and prior work. This revision adds the four examples to Comparator and updates the account and verification evidence. [Provenance and checks](verification/README.md) distinguish the review from the revised replay.
+
+The archived report's claim of exactness for pairs plus triple XORs fails in general. On bits, each triple XOR supplies the cubic term up to scaling and lower terms. With all pairs this gives order three. For the full scanner with k = 4 and n = 3 that means span 53 against a longest run of 17. The reported counter-free variant lies outside n ≥ 1.
 
 The correspondence to the archived parityk and three-guard parity2 programs is manual. Lean generalizes the shorter scanner. No guest source, guest execution, solver accuracy, StepBound translation or grouping algorithm is certified. No independent human review is recorded. This project's [MIT license](LICENSE) covers the supplied work. Guest files are excluded.
 
@@ -69,6 +75,6 @@ bash scripts/check.sh
 shasum -a 256 -c SHA256SUMS
 ```
 
-The first command needs Linux with bubblewrap. On a trusted Mac checkout only, `bash scripts/compare.sh --local-macos` runs an **unsandboxed diagnostic**. The [recorded comparison](verification/comparator.log) used that mode. The [local check](verification/local.log) builds both modules, checks exact axiom sets and repeats [40 finite cases](verification/checks.txt). The six Challenge holes are intentional. Solution has none. The permitted axioms are propositional extensionality, classical choice and quotient soundness.
+The first command needs Linux with bubblewrap. On a trusted Mac checkout only, `bash scripts/compare.sh --local-macos` runs an **unsandboxed diagnostic**. The [recorded comparison](verification/comparator.log) used sandboxed Linux with bubblewrap and all six kernels. The [local check](verification/local.log) builds both modules, checks exact axiom sets and repeats [40 finite cases](verification/checks.txt). The ten Challenge holes are intentional. Solution has none. The permitted axioms are propositional extensionality, classical choice and quotient soundness.
 
 For the [metadata and source scan](verification/metadata.log), run `bash scripts/metadata.sh /absolute/path/to/PalomarSubmission` with the [pinned validator](https://github.com/PalomarRegistry/PalomarSubmission/tree/371b10270cd842146ac1d535cfa756092da526ff) and its Python requirements. See the [contributor policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/948d98a183daabdf3936c9524d3900ebe896d790/CONTRIBUTING.md). The [workflow](.github/workflows/palomar-preflight.yml) requires manual dispatch by an authorized maintainer. No hosted preflight or registration is implied by these logs.
