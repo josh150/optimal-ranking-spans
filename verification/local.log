@@ -1,0 +1,32 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+⚠ [3/9] Replayed Challenge
+warning: Challenge.lean:107:8: declaration uses `sorry`
+warning: Challenge.lean:111:8: declaration uses `sorry`
+warning: Challenge.lean:114:8: declaration uses `sorry`
+warning: Challenge.lean:117:8: declaration uses `sorry`
+warning: Challenge.lean:163:8: declaration uses `sorry`
+warning: Challenge.lean:166:8: declaration uses `sorry`
+Build completed successfully (9 jobs).
+Challenge.lean:107:8: warning: declaration uses `sorry`
+Challenge.lean:111:8: warning: declaration uses `sorry`
+Challenge.lean:114:8: warning: declaration uses `sorry`
+Challenge.lean:117:8: warning: declaration uses `sorry`
+Challenge.lean:163:8: warning: declaration uses `sorry`
+Challenge.lean:166:8: warning: declaration uses `sorry`
+'Parity.lowOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.thresholdOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.highOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.oneOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.longest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.longestOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.pair45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.tripleHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.quadruple13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.actual13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.actualLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.oneLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parity.longestOfOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Finite replay matched.
