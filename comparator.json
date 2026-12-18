@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Parity.lowOptimum",
+    "Parity.thresholdOptimum",
+    "Parity.highOptimum",
+    "Parity.oneOptimum",
+    "Parity.longest",
+    "Parity.longestOne",
+    "Parity.pair45",
+    "Parity.tripleHalf",
+    "Parity.quadruple13",
+    "Parity.actual13"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
