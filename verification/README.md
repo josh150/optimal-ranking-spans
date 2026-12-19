@@ -1,6 +1,6 @@
 # Verification record
 
-The source archive is separate. From `artifacts/stepbound-preflight/parity/research` in wander2, check `shasum -a 256 -c /path/to/verification/inputs.sha256`. In its lean directory run `sh check.sh | diff -u verification.txt -` with pipefail enabled. The hashes and the clean eight-module transcript matched on 17 December 2026. The sketch was written in Codex session `01a27f7a-6cf9-7861-afaa-20b9438f00ff`. The subsequent research thread was `01a2825f-92bd-7d10-90f5-dcd5b29ab303`.
+The source archive is separate. From `artifacts/stepbound-preflight/parity/research` in wander2, check `shasum -a 256 -c /path/to/verification/inputs.sha256`. In its lean directory run `sh check.sh | diff -u verification.txt -` with pipefail enabled. The hashes and the clean eight-module transcript matched on 17 December 2026. The sketch, `hierarchy.md`, is an unpublished internal draft. It was written on 16 December 2026 in Codex session `01a27f7a-6cf9-7861-afaa-20b9438f00ff`. The subsequent research thread was `01a2825f-92bd-7d10-90f5-dcd5b29ab303`.
 
 Solution keeps the eight section names in source order. Imports became one public Std import. Axiom queries moved to the audit script. The definition of legal now precedes value so that Lean generates matching pattern matching definitions in Challenge and Solution. Comparator rejected the earlier ordering. No proof hypothesis was added to address this.
 

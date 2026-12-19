@@ -24,7 +24,31 @@ sources:
     type: original-proof
     relationship: other
     location: "Solution.lean"
-    note: "Wander W11 Agent 05 construction and subsequent hierarchy, refinement and Lean sessions. See README.md and verification/inputs.sha256 for lineage. Priority open."
+    note: >-
+      First presentation of all ten compared theorems, including the general
+      low-order optimum Parity.lowOptimum. They first appeared publicly in this
+      repository at commit 9cd042c3c214e043faf797e105d8d5c792236979. The low-order
+      formula was first derived in an unpublished internal draft of this project,
+      listed as the next source. The exact threshold and higher-order optima,
+      the one-bit case and the longest-run theorems were derived after that draft.
+      The scanners and the three-guard pairwise recurrence come from Wander W11
+      Agent 05, also internal to this project. See README.md, Origin and limits.
+      Priority open.
+  - title: "Agent 05 and the ant submission (internal hierarchy sketch)"
+    type: other
+    relationship: other
+    location: "Unpublished project file hierarchy.md, SHA-256 d7bda4001540a9f7ec8bf30fdf56346ee5e08bb220cb15c217bac147d093a5ae"
+    note: >-
+      Internal working draft, not an earlier presentation. OpenAI GPT-6.3 Astra
+      (Codex) wrote it for this project on 16 December 2026 in session
+      01a27f7a-6cf9-7861-afaa-20b9438f00ff. It is headed as a local research note,
+      is unrefereed and has no public location. It contains an informal proof of
+      the general low-order optimum, later formalized here as Parity.lowOptimum,
+      and the upper bound 3k + 2n + 2 at order k. It does not contain the exact
+      threshold or higher-order optima or the general longest-run theorems.
+      For the three-guard example it reports spans 45 and an estimated 13.5, and
+      maximum run 13, from finite computation.
+      The digest is recorded in verification/inputs.sha256.
   - title: "Higher-Dimensional Potential Heuristics for Optimal Classical Planning"
     authors: ["Florian Pommerening", "Malte Helmert", "Blai Bonet"]
     type: paper
@@ -102,7 +126,7 @@ automation:
       tool_setup: "Designed scanners, observed three-guard pairwise growth and described the projected flow obstruction in this family."
     - method: agent
       models: ["OpenAI GPT-6.3 Astra (Codex)"]
-      framework: "Unrefereed hierarchy sketch"
+      framework: "Unpublished internal hierarchy sketch"
       tool_setup: "Derived the general subthreshold optimum and a coarse linear upper bound."
     - method: agent
       models: ["OpenAI GPT-6.3 Astra (Codex)"]
