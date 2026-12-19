@@ -112,6 +112,14 @@ automation:
       models: ["OpenAI Codex"]
       framework: "Local release preparation"
       tool_setup: "Ported the proof, prepared the interface and revised documentation and targets after review."
+  notes: >-
+    Josh Miller directed the project and is its responsible maintainer.
+    AI systems generated the mathematical arguments, exposition and proof code.
+    Human names in this metadata record project credit and responsibility,
+    not a claim of copyright in AI-generated expression. The MIT permission
+    applies only to copyright Josh Miller holds in the project's own materials;
+    third-party material and dependencies retain their original terms and notices.
+    See NOTICE for scope and retained credits.
 review:
   status: agent-reviewed
   reviewers: ["Anthropic Claude Fable 5.2"]
