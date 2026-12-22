@@ -1,5 +1,7 @@
 # Optimal ranking spans for a parity scanner
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-20-000157.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000157)
+
 **Project direction and maintenance: Josh Miller · Lean 4.37.0**
 
 A machine runs for at most **13 moves**. To prove it stops, give each state a score that falls by at least one per move. The span from the smallest score to the largest then bounds every run. How tight can that bound be?
